@@ -59,8 +59,11 @@ footer{
  <div class="container">
    <ul class="list-inline">
     <li class="list-inline-item">
-     <li class="list-inline-item start-100 me-4"><a href="{% url 'auth_logout' %}">Log out</a></li>
-    <a href="{% url 'cartproduct' %}" class=" infor btn btn-info position-relative rounded me-4">
+    <li class="list-inline-item">
+    <a href="{% url 'auth_logout' %}" class="btn btn-info">
+        <i class="bi bi-box-arrow-left"></i>
+    </a>
+    <a href="{% url 'cartproduct' %}" class="  btn btn-info position-relative rounded me-4">
     <i class="bi bi-cart"></i>
     <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
         {{ Cart_total }}
