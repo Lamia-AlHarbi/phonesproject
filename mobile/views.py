@@ -149,7 +149,7 @@ def add_cart(request):
   context={
         "product":Product
     }
-  return render(request,"details.html",context)
+  return render(request,"Details.html",context)
 @login_required(login_url='auth_login')
 def checkout(request):
     Cart_item=Cart.objects.select_related("product").all()
