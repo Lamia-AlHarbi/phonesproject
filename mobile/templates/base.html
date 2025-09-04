@@ -1,0 +1,95 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    {% load bootstrap5 %}
+    {% bootstrap_css %}
+    {% bootstrap_javascript %}
+    <link href='https://fonts.googleapis.com/css?family=Cairo' rel='stylesheet'>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+   <style>
+    body{
+    font-family: 'Cairo';font-size: 22px;
+}
+
+header{
+  
+     width: 100%;
+     background-color: rgb(49, 78, 193);
+     color: white;
+     text-align: center;
+
+}
+
+a{
+  color: inherit;
+  text-decoration: none;
+}
+.art{
+  max-width: 900px;
+  margin: 100px auto;
+  padding: 0.15px;
+}
+.art h2{
+   margin-top: 0;
+   color: black;
+}
+.art p{
+  color: black;
+}
+footer{
+     position: fixed;
+     height: 50;
+     bottom: 0;
+     width: 100%;
+     background-color: rgb(109, 106, 106);
+     color: white;
+     text-align: center;
+}
+</style>    
+</head>
+<body>
+ 
+  <header>
+  <nav class="navbar">
+ <div class="container">
+   <ul class="list-inline">
+    <li class="list-inline-item">
+     <li class="list-inline-item start-100 me-4"><a href="{% url 'auth_logout' %}">Log out</a></li>
+    <a href="{% url 'cartproduct' %}" class=" infor btn btn-info position-relative rounded me-4">
+    <i class="bi bi-cart"></i>
+    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+        {{ Cart_total }}
+    </span>
+</a>
+</li> 
+    <li class="list-inline-item"><a href="{% url 'Landpage' %}">Home</a></li>
+    <li class="list-inline-item"><a href="{% url 'aboutus'  %}">About</a></li>
+    <li class="list-inline-item"><a href="{% url 'blog' %}">Blogs</a></li>
+    
+   </ul>
+   <div>
+    <p>Tuwaiq Academy</p>
+   </div>
+ </div>
+   
+  </nav>
+  </header>  
+  <main>
+  {% block content %}
+
+  {% endblock %}
+
+  </main>
+ <footer class="bg-body-tertiary text-center text-lg-start text-white">
+    <div class="text-center p-3" style="color: #fff;">
+      © 2025 Copyright:
+      <a class="text-white" href="https://TuwaiqAcdemay.com/">TuwaiqAcdemay.com</a>
+    </div>
+  </footer>
+</body>
+</html>

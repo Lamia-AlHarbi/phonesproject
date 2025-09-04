@@ -1,0 +1,147 @@
+
+{% extends "base.html" %}
+{% block content %}
+<section class="h-100 h-custom" style="background-color: #eee;">
+  <div class="container py-5 h-100">
+    <div class="row d-flex justify-content-center align-items-center h-100">
+      <div class="col">
+        <div class="card">
+          <div class="card-body p-4">
+
+            <div class="row">
+
+              <div class="col-lg-7">
+                <h5 class="mb-3"><a href="#!" class="text-body"><i
+                      class="fas fa-long-arrow-alt-left me-2"></i>Continue shopping</a></h5>
+                <hr>
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                  <div>
+                    <p class="mb-1">Shopping cart</p>
+                    <p class="mb-0">You have 4 items in your cart</p>
+                  </div>
+                  <div>
+                    <p class="mb-0"><span class="text-muted">Sort by:</span> <a href="#!"
+                        class="text-body">price <i class="fas fa-angle-down mt-1"></i></a></p>
+                  </div>
+                </div>
+                {% for item in cart %}
+                 <div class="card mb-3">
+                  <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                      <div class="d-flex flex-row align-items-center">
+                        <div>
+                          <img
+                            src="{{item.product.image.url}}"
+                            class="img-fluid rounded-3" alt="Shopping item" style="width: 65px;">
+                        </div>
+                        <div class="ms-3">
+                          <h5>{{item.product.name}}</h5>
+                          <p class="small mb-0">{{item.product.storge}},{{item.product.color}}</p>
+                        </div>
+                      </div>
+                      <div class="d-flex flex-row align-items-center">
+                        <div style="width: 50px;">
+                          <h5 class="fw-normal mb-0">{{item.quntity}}</h5>
+                        </div>
+                        <div style="width: 80px;">
+                          <h5 class="mb-0"><img src="data:image/png;base64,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" width="20" height="20"><small>{{item.product.price}}</small></h5>
+                        </div>
+                        <a href="#!" style="color: #cecece;"><i class="fas fa-trash-alt"></i></a>
+                      </div>
+                    </div>
+                  </div>
+                 </div>
+                {% endfor %}
+              ....
+
+              </div>
+              <div class="col-lg-5">
+
+                <div class="card text-white rounded-3" style="background-color: rgb(115, 168, 186);">
+                  <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                      <h5 class="mb-0">Card details</h5>
+                      <img src="https://mdbcdn.b-cdn.net/img/Photos/Avatars/avatar-6.webp"
+                        class="img-fluid rounded-3" style="width: 45px;" alt="Avatar">
+                    </div>
+
+                    <p class="small mb-2">Card type</p>
+                    <a href="#!" type="submit" class="text-white"><i
+                        class="fab fa-cc-mastercard fa-2x me-2"></i></a>
+                    <a href="#!" type="submit" class="text-white"><i
+                        class="fab fa-cc-visa fa-2x me-2"></i></a>
+                    <a href="#!" type="submit" class="text-white"><i
+                        class="fab fa-cc-amex fa-2x me-2"></i></a>
+                    <a href="#!" type="submit" class="text-white"><i class="fab fa-cc-paypal fa-2x"></i></a>
+
+                    <form class="mt-4">
+                      <div data-mdb-input-init class="form-outline form-white mb-4">
+                        <input type="text" id="typeName" class="form-control form-control-lg" siez="17"
+                          placeholder="Cardholder's Name" />
+                        <label class="form-label" for="typeName">Cardholder's Name</label>
+                      </div>
+
+                      <div data-mdb-input-init class="form-outline form-white mb-4">
+                        <input type="text" id="typeText" class="form-control form-control-lg" siez="17"
+                          placeholder="1234 5678 9012 3457" minlength="19" maxlength="19" />
+                        <label class="form-label" for="typeText">Card Number</label>
+                      </div>
+
+                      <div class="row mb-4">
+                        <div class="col-md-6">
+                          <div data-mdb-input-init class="form-outline form-white">
+                            <input type="text" id="typeExp" class="form-control form-control-lg"
+                              placeholder="MM/YYYY" size="7" id="exp" minlength="7" maxlength="7" />
+                            <label class="form-label" for="typeExp">Expiration</label>
+                          </div>
+                        </div>
+                        <div class="col-md-6">
+                          <div data-mdb-input-init class="form-outline form-white">
+                            <input type="password" id="typeText" class="form-control form-control-lg"
+                              placeholder="&#9679;&#9679;&#9679;" size="1" minlength="3" maxlength="3" />
+                            <label class="form-label" for="typeText">Cvv</label>
+                          </div>
+                        </div>
+                      </div>
+
+                    </form>
+
+                    <hr class="my-4">
+
+                    <div class="d-flex justify-content-between">
+                      <p class="mb-2">Subtotal</p>
+                      <p class="mb-2">$4798.00</p>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                      <p class="mb-2">Shipping</p>
+                      <p class="mb-2">$20.00</p>
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-4">
+                      <p class="mb-2">Total(Incl. taxes)</p>
+                      <p class="mb-2">$4818.00</p>
+                    </div>
+
+                    <button  type="button" data-mdb-button-init data-mdb-ripple-init class="btn btn-primary btn-block btn-lg">
+                      <div class="d-flex justify-content-between">
+                        <span>$4818.00</span>
+                        <span>Checkout <i class="fas fa-long-arrow-alt-right ms-2"></i></span>
+                      </div>
+                    </button>
+
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{%endblock%}
