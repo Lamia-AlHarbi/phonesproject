@@ -32,7 +32,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'mobile',
-    'bootstrap5',
+    'django_bootstrap5',
 ]
 
 # --------------------------
